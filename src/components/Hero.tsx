@@ -1,19 +1,25 @@
 export function Hero() {
   return (
-    <section className="relative isolate grid min-h-[calc(100vh-2rem)] items-center gap-10 px-5 py-12 sm:px-8 lg:grid-cols-[1.08fr_0.92fr] lg:px-12">
+    <section className="hero-page relative isolate grid min-h-[calc(100vh-2rem)] items-center gap-10 px-5 py-12 sm:px-8 lg:grid-cols-[1.08fr_0.92fr] lg:px-12">
       <div className="map-lines" aria-hidden="true" />
-      <div className="relative z-10 max-w-3xl">
-        <p className="eyebrow">Sydney, Australia</p>
+      <div className="hero-particles" aria-hidden="true">
+        <span />
+        <span />
+        <span />
+        <span />
+        <span />
+      </div>
+      <div className="hero-copy relative z-10 min-w-0 max-w-3xl">
+        <p className="eyebrow">Sydney, Australia · Applied AI Field Journal</p>
         <h1 className="font-display text-5xl leading-tight text-ink-900 sm:text-6xl lg:text-7xl">
-          Lingyun Zhao
+          <span className="block sm:inline">Lingyun</span> <span className="block sm:inline">Zhao</span>
         </h1>
-        <p className="mt-5 font-display text-2xl leading-snug text-oxblood sm:text-3xl">
-          Full-stack Software Engineer → Applied GenAI Engineer
+        <p className="hero-title-line mt-5 max-w-3xl font-display text-2xl leading-snug text-oxblood sm:text-4xl">
+          Full-stack Engineer building Applied GenAI systems
         </p>
-        <p className="mt-6 max-w-2xl text-lg leading-8 text-ink-700">
-          I build practical AI product foundations: retrieval-aware systems, structured knowledge workflows,
-          data-backed dashboards, and full-stack interfaces that make GenAI useful without overclaiming what
-          the model should do.
+        <p className="mt-6 max-w-2xl text-lg leading-8 text-ink-700 sm:text-xl">
+          PhD in Computer Vision, 7+ years engineering experience, now building practical AI systems with RAG,
+          routing, structured knowledge and human-in-the-loop workflows.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <a className="primary-button" href="#projects">
@@ -31,11 +37,13 @@ export function Hero() {
           </a>
         </div>
       </div>
-      <div className="relative z-10 mx-auto w-full max-w-md lg:max-w-lg" aria-hidden="true">
+      <div className="relative z-10 mx-auto min-w-0 w-full max-w-md lg:max-w-lg" aria-hidden="true">
         <div className="notebook-emblem">
           <div className="emblem-orbit" />
+          <div className="emblem-orbit second" />
           <div className="emblem-page">
             <span className="emblem-sigil">AI</span>
+            <p className="emblem-caption">systems notes</p>
             <div className="emblem-rule" />
             <div className="emblem-rule short" />
             <div className="emblem-sketch">
@@ -46,7 +54,7 @@ export function Hero() {
           </div>
         </div>
       </div>
-      <div className="absolute bottom-6 left-5 right-5 z-10 h-px bg-ink-700/20 sm:left-8 sm:right-8 lg:left-12 lg:right-12" />
+      <div className="hero-scroll-mark" aria-hidden="true" />
     </section>
   );
 }

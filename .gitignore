@@ -1,6 +1,7 @@
 node_modules/
 dist/
 .pnpm-store/
+screenshots/
 .DS_Store
 *.local
 *.tsbuildinfo

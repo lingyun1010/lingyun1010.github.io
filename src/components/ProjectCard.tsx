@@ -8,11 +8,12 @@ export function ProjectCard({ project }: ProjectCardProps) {
   return (
     <article className="project-card">
       <div className="screenshot-placeholder">
-        <span>Screenshot placeholder</span>
+        <span className="case-file-mark">Case File</span>
+        <span className="case-file-title">{project.subtitle}</span>
       </div>
       <div className="space-y-5">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-oxblood">{project.subtitle}</p>
+          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-oxblood">Spellbook entry</p>
           <h3 className="mt-2 font-display text-3xl text-ink-900">{project.name}</h3>
         </div>
         <dl className="space-y-4 text-sm leading-6 text-ink-700">
