@@ -1,9 +1,9 @@
-name: Deploy demopage to GitHub Pages
+name: Deploy main to GitHub Pages
 
 on:
   push:
     branches:
-      - demopage
+      - main
   workflow_dispatch:
 
 permissions:
