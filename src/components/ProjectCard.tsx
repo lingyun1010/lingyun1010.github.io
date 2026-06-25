@@ -44,7 +44,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
           </div>
         </dl>
         <a className="text-link" href={project.githubUrl}>
-          GitHub link placeholder
+          View GitHub repo
         </a>
       </div>
     </article>

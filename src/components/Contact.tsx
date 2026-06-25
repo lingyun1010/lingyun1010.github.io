@@ -15,14 +15,14 @@ export function Contact() {
           <ul className="space-y-3 text-ink-700">
             <li>
               <span className="card-label">LinkedIn</span>
-              <a className="text-link ml-2" href="#">
-                placeholder
+              <a className="text-link ml-2" href="https://www.linkedin.com/in/lingyun-zhao-syd">
+                linkedin.com/in/lingyun-zhao-syd
               </a>
             </li>
             <li>
               <span className="card-label">GitHub</span>
-              <a className="text-link ml-2" href="#">
-                placeholder
+              <a className="text-link ml-2" href="https://github.com/lingyun1010">
+                github.com/lingyun1010
               </a>
             </li>
             <li>

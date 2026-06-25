@@ -21,7 +21,7 @@ export const projects: Project[] = [
     status: 'Foundation built; AI analyst chat planned for a later phase.',
     interviewValue:
       'Shows applied GenAI thinking around data contracts, evaluation-friendly outputs, and product-facing AI workflows.',
-    githubUrl: '#',
+    githubUrl: 'https://github.com/lingyun1010/tiktok-content-agent',
   },
   {
     name: 'e-commerce RAG customer support agent',
@@ -34,7 +34,7 @@ export const projects: Project[] = [
     status: 'Prototype direction defined; not yet connected to live Shopify or Etsy APIs.',
     interviewValue:
       'Demonstrates practical boundaries for GenAI: retrieval for language, APIs for exact commerce facts, and escalation for uncertainty.',
-    githubUrl: '#',
+    githubUrl: 'https://github.com/lingyun1010/ecommerce-rag-agent',
   },
   {
     name: 'store2knowledge skill',
@@ -47,6 +47,6 @@ export const projects: Project[] = [
     status: 'Reusable workflow available for local knowledge-base generation.',
     interviewValue:
       'Shows systems thinking beyond prompts: reusable tooling, repeatable inputs, and clean handoff artifacts.',
-    githubUrl: '#',
+    githubUrl: 'https://github.com/lingyun1010/store2knowledge-skill',
   },
 ];

@@ -19,10 +19,14 @@ export function Hero() {
           <a className="primary-button" href="#projects">
             View Projects
           </a>
-          <a className="secondary-button" href="#" aria-label="GitHub profile placeholder">
+          <a className="secondary-button" href="https://github.com/lingyun1010" aria-label="GitHub profile">
             GitHub
           </a>
-          <a className="secondary-button" href="#" aria-label="LinkedIn profile placeholder">
+          <a
+            className="secondary-button"
+            href="https://www.linkedin.com/in/lingyun-zhao-syd"
+            aria-label="LinkedIn profile"
+          >
             LinkedIn
           </a>
         </div>
