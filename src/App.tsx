@@ -1,7 +1,9 @@
 import type { ComponentType } from 'react';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { About } from './components/About';
 import { ArchitectureMap } from './components/ArchitectureMap';
+import { ArchiveObject, type ArchiveObjectVariant } from './components/ArchiveObject';
+import { ArchiveOverlay } from './components/ArchiveOverlay';
 import { AskArchivist } from './components/AskArchivist';
 import { Contact } from './components/Contact';
 import { LaunchScreen } from './components/LaunchScreen';
@@ -12,60 +14,60 @@ type ArchiveModuleId = 'profile' | 'memory' | 'cases' | 'map' | 'archivist' | 'c
 
 type ArchiveModule = {
   id: ArchiveModuleId;
-  label: string;
   title: string;
   command: string;
   summary: string;
+  variant: ArchiveObjectVariant;
   Component: ComponentType;
 };
 
 const archiveModules: ArchiveModule[] = [
   {
     id: 'profile',
-    label: 'Profile',
     title: 'Profile Dossier',
     command: 'open profile-dossier',
     summary: 'Full-stack engineer building Applied GenAI systems in Sydney.',
+    variant: 'dossier',
     Component: About,
   },
   {
     id: 'memory',
-    label: 'Memory',
     title: 'Memory Vial',
     command: 'inspect memory-vial',
     summary: "Click the vial to reveal Lingyun's AI engineering journey.",
+    variant: 'vial',
     Component: MemoryVialPlaceholder,
   },
   {
     id: 'cases',
-    label: 'Case Files',
     title: 'Case Files',
     command: 'list case-files',
     summary: 'Three applied AI portfolio systems with selectable detail panels.',
+    variant: 'files',
     Component: ProjectSpellbook,
   },
   {
     id: 'map',
-    label: 'Map',
     title: 'Systems Map',
     command: 'trace systems-map',
     summary: 'A compact routing model from user input to review workflow.',
+    variant: 'map',
     Component: ArchitectureMap,
   },
   {
     id: 'archivist',
-    label: 'Archivist',
     title: 'Ask the Archivist',
     command: 'ask archivist',
     summary: 'Curated Q&A for recruiters and AI engineering reviewers.',
+    variant: 'console',
     Component: AskArchivist,
   },
   {
     id: 'contact',
-    label: 'Contact',
     title: 'Contact Terminal',
     command: 'cat contact.md',
     summary: 'GitHub, LinkedIn, location and target roles.',
+    variant: 'terminal',
     Component: Contact,
   },
 ];
@@ -85,10 +87,9 @@ const hashToModule: Record<string, ArchiveModuleId> = {
 
 export default function App() {
   const [isOpen, setIsOpen] = useState(false);
-  const [activeModule, setActiveModule] = useState<ArchiveModuleId>('profile');
+  const [activeModule, setActiveModule] = useState<ArchiveModuleId | null>(null);
   const archiveRef = useRef<HTMLDivElement>(null);
-  const activeModuleConfig = archiveModules.find((item) => item.id === activeModule) ?? archiveModules[0];
-  const ActiveModule = activeModuleConfig.Component;
+  const activeModuleConfig = archiveModules.find((item) => item.id === activeModule) ?? null;
 
   const openArchive = () => {
     setIsOpen(true);
@@ -101,6 +102,11 @@ export default function App() {
     setActiveModule(moduleId);
     window.history.replaceState(null, '', `#${moduleId}`);
   };
+
+  const closeModule = useCallback(() => {
+    setActiveModule(null);
+    window.history.replaceState(null, '', window.location.pathname);
+  }, []);
 
   useEffect(() => {
     const sectionId = window.location.hash.slice(1);
@@ -135,40 +141,31 @@ export default function App() {
                 </p>
               </div>
 
-              <nav className="archive-mini-nav" aria-label="Archive modules">
-                {archiveModules.map((module) => (
-                  <button
-                    aria-current={activeModule === module.id ? 'page' : undefined}
-                    key={module.id}
-                    onClick={() => selectModule(module.id)}
-                    type="button"
-                  >
-                    {module.label}
-                  </button>
-                ))}
-              </nav>
-
-              <div className="archive-workspace">
-                <div className="archive-module-grid" aria-label="Archive dashboard modules">
+              <div className={`archive-desk ${activeModuleConfig ? 'is-dimmed' : ''}`}>
+                <div className="archive-desk-surface" aria-label="Archive desk objects">
                   {archiveModules.map((module) => (
-                    <button
-                      aria-pressed={activeModule === module.id}
-                      className="archive-module-tile"
+                    <ArchiveObject
+                      command={module.command}
+                      id={module.id}
+                      isActive={activeModule === module.id}
                       key={module.id}
-                      onClick={() => selectModule(module.id)}
-                      type="button"
-                    >
-                      <span className="card-label">{module.title}</span>
-                      <strong>{module.command}</strong>
-                      <small>{module.summary}</small>
-                    </button>
+                      onOpen={() => selectModule(module.id)}
+                      summary={module.summary}
+                      title={module.title}
+                      variant={module.variant}
+                    />
                   ))}
                 </div>
-
-                <div className="archive-active-panel" key={activeModule}>
-                  <ActiveModule />
-                </div>
               </div>
+
+              {activeModuleConfig && (
+                <ArchiveOverlay
+                  Component={activeModuleConfig.Component}
+                  onClose={closeModule}
+                  title={activeModuleConfig.title}
+                  variant={activeModuleConfig.variant}
+                />
+              )}
             </section>
           </div>
         )}
