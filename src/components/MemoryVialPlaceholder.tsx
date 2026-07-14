@@ -57,7 +57,7 @@ export function MemoryVialPlaceholder() {
               Open the memory vial to reveal the staged path from engineering foundation to applied GenAI systems.
             </p>
           )}
-          {/* TODO: Phase 4: add shake -> crack -> shatter -> smoke -> parchment reveal. */}
+          {/* TODO: Phase 5: add shake -> crack -> shatter -> smoke -> parchment reveal. */}
         </div>
       </div>
     </Section>
