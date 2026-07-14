@@ -21,9 +21,18 @@ export function Hero() {
           PhD in Computer Vision, 7+ years engineering experience, now building practical AI systems with RAG,
           routing, structured knowledge and human-in-the-loop workflows.
         </p>
+        <div className="hero-meta-row">
+          <span>Sydney, Australia</span>
+          <span>RAG</span>
+          <span>Routing</span>
+          <span>Dashboards</span>
+        </div>
         <div className="mt-8 flex flex-wrap gap-3">
           <a className="primary-button" href="#projects">
-            View Projects
+            Open Case Files
+          </a>
+          <a className="secondary-button" href="#archivist">
+            Ask the Archivist
           </a>
           <a className="secondary-button" href="https://github.com/lingyun1010" aria-label="GitHub profile">
             GitHub

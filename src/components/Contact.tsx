@@ -2,37 +2,48 @@ import { Section } from './Section';
 
 export function Contact() {
   return (
-    <Section eyebrow="Contact" title="Open to Applied AI Engineering Roles">
-      <div className="grid gap-6 lg:grid-cols-[1fr_0.9fr]">
-        <div className="ink-panel">
-          <p className="text-lg leading-8 text-ink-700">
-            I am Sydney-based and open to AI Engineer, Applied AI Engineer, GenAI Engineer, AI Product
-            Engineer, and Full-stack AI Engineer opportunities where strong software engineering meets
-            practical GenAI product work.
-          </p>
+    <Section id="contact" eyebrow="Terminal Contact" title="Open to Applied AI Engineering Roles">
+      <div className="terminal-contact">
+        <div className="terminal-bar" aria-hidden="true">
+          <span />
+          <span />
+          <span />
         </div>
-        <div className="ink-panel">
-          <ul className="space-y-3 text-ink-700">
-            <li>
-              <span className="card-label">LinkedIn</span>
-              <a className="text-link ml-2" href="https://www.linkedin.com/in/lingyun-zhao-syd">
+        <p className="terminal-prompt">$ cat contact.md</p>
+        <dl>
+          <div>
+            <dt>GitHub</dt>
+            <dd>
+              <a className="text-link" href="https://github.com/lingyun1010">
+                https://github.com/lingyun1010
+              </a>
+            </dd>
+          </div>
+          <div>
+            <dt>Location</dt>
+            <dd>Sydney, Australia</dd>
+          </div>
+          <div>
+            <dt>Target roles</dt>
+            <dd>AI Engineer, GenAI Engineer, Applied AI Engineer, AI Product Engineer, Full-stack AI Engineer</dd>
+          </div>
+          <div>
+            <dt>LinkedIn</dt>
+            <dd>
+              <a className="text-link" href="https://www.linkedin.com/in/lingyun-zhao-syd">
                 linkedin.com/in/lingyun-zhao-syd
               </a>
-            </li>
-            <li>
-              <span className="card-label">GitHub</span>
-              <a className="text-link ml-2" href="https://github.com/lingyun1010">
-                github.com/lingyun1010
-              </a>
-            </li>
-            <li>
-              <span className="card-label">Email</span>
-              <a className="text-link ml-2" href="mailto:hello@example.com">
+            </dd>
+          </div>
+          <div>
+            <dt>Email</dt>
+            <dd>
+              <a className="text-link" href="mailto:hello@example.com">
                 placeholder
               </a>
-            </li>
-          </ul>
-        </div>
+            </dd>
+          </div>
+        </dl>
       </div>
     </Section>
   );
