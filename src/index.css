@@ -210,6 +210,343 @@ a {
     @apply max-w-3xl text-lg leading-8 text-ink-700;
   }
 
+  .archive-desk {
+    @apply relative mt-5 transition duration-300;
+  }
+
+  .archive-desk.is-dimmed {
+    filter: blur(1px);
+    opacity: 0.58;
+    transform: scale(0.985);
+  }
+
+  .archive-desk-surface {
+    @apply relative grid gap-4 overflow-hidden rounded-lg border border-ink-700/25 p-4 shadow-ink sm:grid-cols-2 sm:p-5 xl:grid-cols-3;
+    min-height: 32rem;
+    background:
+      radial-gradient(circle at 14% 18%, rgba(185, 133, 59, 0.16), transparent 16rem),
+      radial-gradient(circle at 86% 76%, rgba(73, 107, 82, 0.13), transparent 18rem),
+      linear-gradient(90deg, rgba(79, 56, 45, 0.1) 1px, transparent 1px),
+      linear-gradient(rgba(79, 56, 45, 0.08) 1px, transparent 1px),
+      linear-gradient(135deg, rgba(255, 250, 240, 0.48), rgba(214, 183, 122, 0.28));
+    background-size: auto, auto, 4.5rem 4.5rem, 4.5rem 4.5rem, auto;
+  }
+
+  .archive-desk-surface::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(105deg, transparent 0 56%, rgba(79, 56, 45, 0.08) 56.2% 56.7%, transparent 57%),
+      radial-gradient(ellipse at 48% 44%, transparent 0 44%, rgba(79, 56, 45, 0.12) 44.3% 44.7%, transparent 45%);
+    opacity: 0.72;
+  }
+
+  .archive-object {
+    @apply relative z-10 grid min-h-72 overflow-hidden rounded-lg border border-ink-700/25 p-5 text-left shadow-ink transition duration-300 focus:outline-none focus:ring-2 focus:ring-ink-700;
+    align-content: space-between;
+    background:
+      radial-gradient(circle at 22% 18%, rgba(255, 250, 240, 0.8), transparent 12rem),
+      linear-gradient(145deg, rgba(255, 250, 240, 0.78), rgba(247, 236, 207, 0.54));
+  }
+
+  .archive-object::after {
+    content: '';
+    position: absolute;
+    inset: 0.7rem;
+    pointer-events: none;
+    border: 1px solid rgba(79, 56, 45, 0.14);
+    border-radius: 0.35rem;
+  }
+
+  .archive-object:hover,
+  .archive-object[aria-pressed='true'] {
+    transform: translateY(-0.45rem) rotate(-0.4deg);
+    border-color: rgba(138, 63, 56, 0.48);
+    box-shadow:
+      0 18px 38px rgba(37, 28, 24, 0.18),
+      0 0 2rem rgba(185, 133, 59, 0.16);
+  }
+
+  .archive-object-copy {
+    @apply relative z-10 block;
+  }
+
+  .archive-object-copy strong {
+    @apply mt-2 block font-mono text-sm text-ink-900;
+  }
+
+  .archive-object-copy small {
+    @apply mt-3 block text-sm leading-6 text-ink-700;
+  }
+
+  .archive-object-visual {
+    @apply relative z-10 mx-auto block;
+  }
+
+  .dossier-object {
+    width: 11rem;
+    height: 8rem;
+    transform: rotate(-4deg);
+    border-radius: 0.45rem;
+    background: linear-gradient(135deg, #d6b77a, #f7eccf 58%, #ead6a8);
+    box-shadow: 0 18px 26px rgba(37, 28, 24, 0.16);
+  }
+
+  .dossier-object::before {
+    content: '';
+    position: absolute;
+    left: 0.8rem;
+    top: -0.7rem;
+    width: 4.6rem;
+    height: 1.4rem;
+    border-radius: 0.4rem 0.4rem 0 0;
+    background: #d6b77a;
+  }
+
+  .dossier-object span:first-child {
+    @apply absolute left-5 right-5 top-8 h-px bg-ink-700/25;
+  }
+
+  .dossier-object span:last-child {
+    @apply absolute bottom-5 left-1/2 h-7 w-7 -translate-x-1/2 rounded-full border border-oxblood/45 bg-oxblood/20;
+  }
+
+  .vial-object {
+    width: 7rem;
+    height: 10rem;
+  }
+
+  .vial-object::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0.2rem;
+    width: 2.6rem;
+    height: 2.8rem;
+    transform: translateX(-50%);
+    border: 2px solid rgba(79, 56, 45, 0.38);
+    border-bottom: 0;
+    border-radius: 0.45rem 0.45rem 0 0;
+    background: rgba(255, 250, 240, 0.32);
+  }
+
+  .vial-object::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 4.9rem;
+    height: 7.7rem;
+    transform: translateX(-50%);
+    border: 2px solid rgba(79, 56, 45, 0.4);
+    border-radius: 0.75rem 0.75rem 2.4rem 2.4rem;
+    background:
+      radial-gradient(circle at 50% 24%, rgba(255, 250, 240, 0.5), transparent 2rem),
+      linear-gradient(to top, rgba(54, 65, 95, 0.7) 0 42%, rgba(255, 250, 240, 0.22) 42%);
+    box-shadow: 0 0 2.4rem rgba(54, 65, 95, 0.35);
+  }
+
+  .vial-object span {
+    position: absolute;
+    left: 50%;
+    z-index: 1;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 999px;
+    background: radial-gradient(circle, rgba(255, 250, 240, 0.45), rgba(54, 65, 95, 0.12) 62%, transparent 70%);
+    filter: blur(1px);
+    animation: smoke-drift 6s ease-in-out infinite;
+  }
+
+  .vial-object span:nth-child(1) {
+    top: 3.6rem;
+    transform: translateX(-50%);
+  }
+
+  .vial-object span:nth-child(2) {
+    top: 5rem;
+    width: 3rem;
+    height: 3rem;
+    animation-delay: 1.4s;
+  }
+
+  .vial-object span:nth-child(3) {
+    top: 2rem;
+    width: 2rem;
+    height: 2rem;
+    animation-delay: 2.4s;
+  }
+
+  .files-object {
+    width: 11rem;
+    height: 8.4rem;
+  }
+
+  .files-object span {
+    @apply absolute left-1/2 h-20 w-36 -translate-x-1/2 rounded-md border border-ink-700/25 bg-parchment-100 shadow-ink;
+  }
+
+  .files-object span:nth-child(1) {
+    top: 0.8rem;
+    transform: translateX(-50%) rotate(4deg);
+  }
+
+  .files-object span:nth-child(2) {
+    top: 1.8rem;
+    transform: translateX(-50%) rotate(-3deg);
+    background: #ead6a8;
+  }
+
+  .files-object span:nth-child(3) {
+    top: 2.8rem;
+    transform: translateX(-50%) rotate(1deg);
+    background: #fffaf0;
+  }
+
+  .map-object {
+    width: 12rem;
+    height: 8rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    transform: rotate(2deg);
+    box-shadow: 0 16px 28px rgba(37, 28, 24, 0.15);
+  }
+
+  .map-object span {
+    border: 1px solid rgba(79, 56, 45, 0.24);
+    background:
+      linear-gradient(rgba(79, 56, 45, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(79, 56, 45, 0.07) 1px, transparent 1px),
+      linear-gradient(135deg, rgba(255, 250, 240, 0.86), rgba(234, 214, 168, 0.76));
+    background-size: 1.2rem 1.2rem;
+  }
+
+  .console-object,
+  .terminal-object {
+    width: 12rem;
+    height: 8rem;
+    border-radius: 0.45rem;
+    border: 1px solid rgba(255, 250, 240, 0.16);
+    background: #151a28;
+    box-shadow: 0 18px 30px rgba(37, 28, 24, 0.2), inset 0 0 0 1px rgba(255, 250, 240, 0.08);
+  }
+
+  .console-object::before,
+  .terminal-object::before {
+    content: '$';
+    position: absolute;
+    left: 1rem;
+    top: 1rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: #b9853b;
+  }
+
+  .console-object span,
+  .terminal-object span {
+    @apply absolute left-8 right-5 h-px bg-parchment-50/35;
+  }
+
+  .console-object span:nth-child(1),
+  .terminal-object span:nth-child(1) {
+    top: 2rem;
+  }
+
+  .console-object span:nth-child(2),
+  .terminal-object span:nth-child(2) {
+    top: 3.25rem;
+    right: 2rem;
+  }
+
+  .console-object span:nth-child(3),
+  .terminal-object span:nth-child(3) {
+    top: 4.5rem;
+    right: 4rem;
+  }
+
+  .archive-object-terminal {
+    transform: rotate(1.2deg);
+  }
+
+  .archive-overlay {
+    @apply fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6;
+  }
+
+  .archive-scrim {
+    @apply absolute inset-0 bg-ink-900/45 backdrop-blur-sm;
+  }
+
+  .archive-reveal-panel {
+    @apply relative max-h-[88vh] w-full max-w-5xl overflow-hidden rounded-lg border border-ink-700/30 bg-parchment shadow-page focus:outline-none;
+    animation: object-panel-open 280ms ease both;
+  }
+
+  .archive-reveal-dossier {
+    transform-origin: 22% 24%;
+  }
+
+  .archive-reveal-vial {
+    transform-origin: 50% 36%;
+    animation-name: vial-panel-open;
+  }
+
+  .archive-reveal-files {
+    transform-origin: 28% 44%;
+    animation-name: drawer-panel-open;
+  }
+
+  .archive-reveal-map {
+    transform-origin: 50% 50%;
+    animation-name: map-panel-open;
+  }
+
+  .archive-reveal-console,
+  .archive-reveal-terminal {
+    background: #151a28;
+    animation-name: terminal-panel-open;
+  }
+
+  .archive-panel-ribbon {
+    @apply sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-ink-700/20 px-4 py-3 backdrop-blur sm:px-5;
+    background-color: rgba(255, 250, 240, 0.92);
+  }
+
+  .archive-reveal-console .archive-panel-ribbon,
+  .archive-reveal-terminal .archive-panel-ribbon {
+    @apply border-parchment-50/10;
+    background-color: rgba(21, 26, 40, 0.95);
+  }
+
+  .archive-close-button {
+    @apply rounded-md border border-ink-700/30 bg-parchment-50/75 px-3 py-2 text-sm font-bold text-ink-900 shadow-ink transition hover:-translate-y-0.5 hover:bg-parchment-50 focus:outline-none focus:ring-2 focus:ring-ink-700;
+  }
+
+  .archive-reveal-console .archive-close-button,
+  .archive-reveal-terminal .archive-close-button {
+    @apply border-parchment-50/20 bg-parchment-50/10 text-parchment-50 hover:bg-parchment-50/15 focus:ring-brass;
+  }
+
+  .archive-panel-body {
+    @apply max-h-[calc(88vh-4.2rem)] overflow-y-auto;
+  }
+
+  .archive-panel-body .section-band {
+    @apply px-5 py-7 sm:px-8 sm:py-9 lg:px-10 lg:py-10;
+  }
+
+  .archive-panel-body .section-divider {
+    @apply mb-6;
+  }
+
+  .archive-panel-body .section-heading {
+    @apply mb-7;
+  }
+
+  .archive-panel-body .section-heading h2 {
+    @apply text-4xl sm:text-5xl;
+  }
+
   .archive-mini-nav {
     @apply sticky top-3 z-30 my-4 flex gap-2 overflow-x-auto rounded-lg border border-ink-700/20 bg-parchment-50/90 p-2 shadow-ink backdrop-blur;
   }
@@ -957,6 +1294,59 @@ a {
     padding-inline: 0;
   }
 
+  .archive-dashboard {
+    padding-inline: 0.85rem;
+  }
+
+  .archive-dashboard-header h1 {
+    font-size: clamp(3.1rem, 16vw, 4.3rem);
+  }
+
+  .archive-desk-surface {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    padding: 0.8rem;
+  }
+
+  .archive-object {
+    min-height: 18rem;
+  }
+
+  .archive-object-visual {
+    transform: scale(0.86);
+  }
+
+  .archive-overlay {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .archive-reveal-panel {
+    max-height: 92vh;
+    max-width: none;
+    border-radius: 1rem 1rem 0 0;
+    border-inline: 0;
+    border-bottom: 0;
+    animation-name: mobile-sheet-open;
+  }
+
+  .archive-panel-ribbon {
+    align-items: flex-start;
+  }
+
+  .archive-close-button {
+    max-width: 12rem;
+    padding-inline: 0.7rem;
+  }
+
+  .archive-panel-body {
+    max-height: calc(92vh - 4.4rem);
+  }
+
+  .archive-panel-body .section-band {
+    padding: 1.25rem 1rem 2rem;
+  }
+
   .hero-page {
     min-height: auto;
     padding-top: 4rem;
@@ -1154,6 +1544,86 @@ a {
   from {
     opacity: 0;
     transform: translateY(0.35rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes object-panel-open {
+  from {
+    opacity: 0;
+    transform: translateY(1rem) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes vial-panel-open {
+  0% {
+    opacity: 0;
+    transform: translateY(1.3rem) scale(0.92);
+    filter: blur(3px);
+  }
+
+  55% {
+    opacity: 1;
+    transform: translateY(-0.25rem) scale(1.01);
+    filter: blur(0);
+  }
+
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes drawer-panel-open {
+  from {
+    opacity: 0;
+    transform: translateX(-1.25rem) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes map-panel-open {
+  from {
+    opacity: 0;
+    transform: scaleX(0.78) translateY(0.6rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: scaleX(1) translateY(0);
+  }
+}
+
+@keyframes terminal-panel-open {
+  from {
+    opacity: 0;
+    transform: translateY(0.9rem);
+    clip-path: inset(0 0 92% 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    clip-path: inset(0);
+  }
+}
+
+@keyframes mobile-sheet-open {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
   }
 
   to {

@@ -18,6 +18,7 @@ export function MemoryVialPlaceholder() {
         <button
           aria-expanded={isRevealed}
           className="memory-vial-card"
+          data-testid="memory-vial-reveal"
           onClick={() => setIsRevealed(true)}
           type="button"
         >
@@ -56,7 +57,7 @@ export function MemoryVialPlaceholder() {
               Open the memory vial to reveal the staged path from engineering foundation to applied GenAI systems.
             </p>
           )}
-          {/* TODO: Phase 3: add shake → crack → shatter → smoke → parchment reveal. */}
+          {/* TODO: Phase 4: add shake -> crack -> shatter -> smoke -> parchment reveal. */}
         </div>
       </div>
     </Section>
