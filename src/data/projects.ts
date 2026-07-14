@@ -2,6 +2,7 @@ export type Project = {
   name: string;
   subtitle: string;
   caseNumber: string;
+  summary: string;
   architecture: string;
   problem: string;
   built: string;
@@ -16,6 +17,7 @@ export const projects: Project[] = [
     name: 'tiktok-content-agent',
     subtitle: 'TikTok Content Agent',
     caseNumber: '01',
+    summary: 'Content intelligence workflow for TikTok performance analysis and strategy support.',
     problem:
       'Creators need a repeatable way to analyse TikTok content performance and support content strategy decisions without guessing from isolated metrics.',
     built:
@@ -32,6 +34,7 @@ export const projects: Project[] = [
     name: 'e-commerce RAG customer support agent',
     subtitle: 'E-commerce RAG Customer Support Agent',
     caseNumber: '02',
+    summary: 'RAG and routing workflow for grounded commerce support answers.',
     problem:
       'Small commerce stores need buyer support answers grounded in product, policy and FAQ knowledge while routing uncertain cases to a human.',
     built:
@@ -48,6 +51,7 @@ export const projects: Project[] = [
     name: 'store2knowledge skill',
     subtitle: 'Store2Knowledge Skill',
     caseNumber: '03',
+    summary: 'Reusable workflow for turning store information into AI-ready knowledge assets.',
     problem:
       'AI support systems need clean product, policy and FAQ source material before retrieval or agent routing can work well.',
     built:

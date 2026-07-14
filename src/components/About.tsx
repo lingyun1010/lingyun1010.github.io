@@ -2,27 +2,26 @@ import { Section } from './Section';
 
 export function About() {
   return (
-    <Section eyebrow="About" title="Engineer First, Applied AI Next">
-      <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
-        <div className="ink-panel">
-          <p className="font-display text-2xl text-ink-900">PhD in Computer Vision</p>
-          <p className="mt-3 leading-7 text-ink-700">
-            My research background comes from Queen Mary University of London, where I built a deep foundation
-            in visual intelligence, experimentation, and technical communication.
-          </p>
+    <Section id="profile" eyebrow="Profile Dossier" title="Lingyun Zhao">
+      <div className="profile-dossier">
+        <div>
+          <p className="font-display text-3xl text-ink-900">Full-stack engineer building Applied GenAI systems</p>
+          <p className="mt-3 text-lg leading-8 text-ink-700">Sydney, Australia</p>
         </div>
-        <div className="ink-panel">
-          <p className="font-display text-2xl text-ink-900">7+ Years Software and Big Data Engineering</p>
-          <p className="mt-3 leading-7 text-ink-700">
-            I bring full-stack and data engineering experience from the UK across Java, JavaScript, React, REST
-            APIs, AWS, Docker, PostgreSQL, Solr, testing, deployment, and production-minded engineering habits.
-          </p>
-          <p className="mt-4 leading-7 text-ink-700">
-            I am now positioning that experience toward AI Engineer, GenAI Engineer, Applied AI Engineer,
-            AI Product Engineer, and Full-stack AI Engineer roles, with a focus on grounded systems rather than
-            inflated claims.
-          </p>
-        </div>
+        <dl>
+          <div>
+            <dt>Research foundation</dt>
+            <dd>PhD in Computer Vision</dd>
+          </div>
+          <div>
+            <dt>Engineering experience</dt>
+            <dd>7+ years software / big data engineering experience</dd>
+          </div>
+          <div>
+            <dt>Current focus</dt>
+            <dd>RAG, LLM routing, structured knowledge, dashboards, APIs and human-in-the-loop workflows</dd>
+          </div>
+        </dl>
       </div>
     </Section>
   );
