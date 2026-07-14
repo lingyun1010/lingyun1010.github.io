@@ -1,10 +1,26 @@
+import { useState } from 'react';
 import { Section } from './Section';
 
+const journeyPhases = [
+  'Phase 0: Full-stack and big data engineering foundation',
+  'Phase 1: E-commerce RAG customer support agent',
+  'Phase 2: TikTok content intelligence system',
+  'Phase 3: Store2Knowledge reusable workflow',
+  'Next: ReAct-like analyst chat, evaluation, observability and production readiness',
+];
+
 export function MemoryVialPlaceholder() {
+  const [isRevealed, setIsRevealed] = useState(false);
+
   return (
-    <Section id="memory-vial" eyebrow="Memory Vial Teaser" title="Future Interactive Reveal">
-      <div className="memory-teaser grid items-center gap-8 lg:grid-cols-[0.78fr_1.22fr]">
-        <div className="memory-vial-card" aria-label="Interactive memory vial teaser">
+    <Section id="memory-vial" eyebrow="Memory Vial" title="AI Engineering Journey">
+      <div className={`memory-teaser memory-reveal ${isRevealed ? 'is-revealed' : ''}`}>
+        <button
+          aria-expanded={isRevealed}
+          className="memory-vial-card"
+          onClick={() => setIsRevealed(true)}
+          type="button"
+        >
           <span className="vial-particle one" />
           <span className="vial-particle two" />
           <span className="vial-particle three" />
@@ -20,17 +36,27 @@ export function MemoryVialPlaceholder() {
               <span />
             </div>
           </div>
-        </div>
-        <div className="ink-panel">
-          <p className="font-display text-3xl text-ink-900">Memory Vial Reveal</p>
-          <p className="mt-3 text-lg leading-8 text-ink-700">
-            A future interactive reveal will unfold my AI engineering journey from this memory.
+          <span className="mt-5 font-mono text-sm font-bold uppercase tracking-[0.18em] text-ink-700">
+            {isRevealed ? 'Memory opened' : 'Click vial to reveal'}
+          </span>
+        </button>
+        <div className="memory-parchment" aria-live="polite">
+          <p className="card-label">{isRevealed ? 'Parchment decoded' : 'Closed archive note'}</p>
+          <p className="mt-3 font-display text-3xl text-ink-900">
+            {isRevealed ? 'AI Engineering Journey' : 'The vial is sealed.'}
           </p>
-          <p className="mt-3 leading-7 text-ink-700">
-            For now, the vial acts as a polished teaser: a quiet artifact in the notebook that hints at the
-            next chapter without hiding any important project information.
-          </p>
-          {/* TODO: Phase 3: implement click → shake → crack → smoke → parchment reveal animation. */}
+          {isRevealed ? (
+            <ol className="mt-5 grid gap-3">
+              {journeyPhases.map((phase) => (
+                <li key={phase}>{phase}</li>
+              ))}
+            </ol>
+          ) : (
+            <p className="mt-4 leading-7 text-ink-700">
+              Open the memory vial to reveal the staged path from engineering foundation to applied GenAI systems.
+            </p>
+          )}
+          {/* TODO: Phase 3: add shake → crack → shatter → smoke → parchment reveal. */}
         </div>
       </div>
     </Section>

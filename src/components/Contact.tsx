@@ -35,14 +35,6 @@ export function Contact() {
               </a>
             </dd>
           </div>
-          <div>
-            <dt>Email</dt>
-            <dd>
-              <a className="text-link" href="mailto:hello@example.com">
-                placeholder
-              </a>
-            </dd>
-          </div>
         </dl>
       </div>
     </Section>

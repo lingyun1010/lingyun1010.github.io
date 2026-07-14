@@ -32,7 +32,7 @@ export function AskArchivist() {
             ))}
           </div>
         </div>
-        <article className="archivist-answer" id="archivist-answer" role="tabpanel">
+        <article className="archivist-answer" id="archivist-answer" key={active.question} role="tabpanel">
           <p className="card-label">Selected archive note</p>
           <h3>{active.question}</h3>
           <p>{active.answer}</p>
