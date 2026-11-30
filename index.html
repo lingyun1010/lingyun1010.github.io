@@ -1,33 +1,389 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Lingyun Zhao, Sydney-based full-stack software engineer transitioning into Applied GenAI engineering."
-    />
-    <title>Lingyun Zhao | Applied GenAI Engineer Portfolio</title>
-  </head>
-  <body>
-    <noscript>
-      <main style="font-family: Inter, system-ui, sans-serif; max-width: 880px; margin: 2rem auto; padding: 1rem; line-height: 1.6;">
-        <h1>Lingyun Zhao</h1>
-        <p>Full-stack engineer building Applied GenAI systems in Sydney, Australia.</p>
-        <p>PhD in Computer Vision with 7+ years software / big data engineering experience.</p>
-        <h2>Current focus</h2>
-        <p>RAG, LLM routing, structured knowledge, dashboards, APIs and human-in-the-loop workflows.</p>
-        <h2>Case files</h2>
-        <ul>
-          <li>TikTok Content Agent: content intelligence workflow for TikTok performance analysis and strategy support.</li>
-          <li>E-commerce RAG Customer Support Agent: RAG and routing workflow for grounded commerce support answers.</li>
-          <li>Store2Knowledge Skill: reusable workflow for turning store information into AI-ready knowledge assets.</li>
-        </ul>
-        <h2>Contact</h2>
-        <p><a href="https://github.com/lingyun1010">GitHub</a> | <a href="https://www.linkedin.com/in/lingyun-zhao-syd">LinkedIn</a></p>
-      </main>
-    </noscript>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lingyun Zhao — AI Implementation Consulting, Sydney</title>
+<meta name="description" content="Lingyun Zhao helps organisations turn AI ideas into working systems. PhD in computer vision, 7 years as a full-stack engineer. Book a consultation.">
+<meta property="og:title" content="Lingyun Zhao — AI Implementation Consulting">
+<meta property="og:description" content="From AI idea to working system. Project consulting and hands-on implementation for businesses.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf8f4; --surface:#ffffff; --ink:#14201c; --muted:#5b6862; --line:#e4e0d6;
+  --accent:#1f5c4d; --accent-dark:#164539; --accent-soft:#e6f0ec; --warm:#b4693a;
+  --radius:14px; --max:1080px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.15;letter-spacing:-.01em}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+section{padding:88px 0}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:14px}
+h2{font-size:clamp(1.8rem,3.4vw,2.5rem);margin-bottom:18px}
+.lead{color:var(--muted);font-size:1.1rem;max-width:660px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(250,248,244,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{font-family:Fraunces,serif;font-weight:600;font-size:1.15rem;text-decoration:none}
+.links{display:flex;gap:28px;align-items:center;font-size:.92rem}
+.links a{text-decoration:none;color:var(--muted)}
+.links a:hover{color:var(--ink)}
+.btn{display:inline-block;background:var(--accent);color:#fff!important;padding:12px 22px;border-radius:999px;font-weight:600;font-size:.95rem;text-decoration:none;border:0;cursor:pointer;transition:background .15s,transform .15s;font-family:inherit}
+.btn:hover{background:var(--accent-dark);transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--ink)!important;border:1.5px solid var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff!important}
+.btn.wa{background:#1a8f4c}.btn.wa:hover{background:#13703b}
+.btn.sm{padding:9px 18px;font-size:.88rem}
+
+/* hero */
+.hero{padding:96px 0 72px}
+.hero-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(2.3rem,5vw,3.7rem);margin-bottom:22px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{font-size:1.15rem;color:var(--muted);max-width:560px;margin-bottom:32px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.facts{list-style:none;display:grid;gap:18px}
+.facts li{display:flex;gap:14px;font-size:.95rem}
+.facts b{display:block;font-size:1rem}
+.facts span{color:var(--muted)}
+.dot{flex:none;width:9px;height:9px;border-radius:50%;background:var(--warm);margin-top:9px}
+
+/* services */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+.service h3{font-size:1.25rem;margin-bottom:10px}
+.service p{color:var(--muted);font-size:.96rem}
+.service .tag{display:inline-block;margin-top:16px;font-size:.78rem;background:var(--accent-soft);color:var(--accent-dark);padding:4px 11px;border-radius:999px;font-weight:600}
+
+/* pricing */
+.pricing{background:var(--ink);color:#f3f1ea}
+.pricing .eyebrow{color:#9fd3c3}
+.pricing .lead{color:#b9c4bf}
+.price-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:48px;align-items:center}
+.price{font-family:Fraunces,serif;font-size:4.2rem;line-height:1}
+.price small{font-size:1.1rem;font-family:Inter,sans-serif;color:#b9c4bf;margin-left:6px}
+.pricing ul{list-style:none;display:grid;gap:12px;margin:22px 0 28px}
+.pricing li{padding-left:26px;position:relative;color:#d9dfdb}
+.pricing li::before{content:"✓";position:absolute;left:0;color:#9fd3c3;font-weight:700}
+.steps{display:grid;gap:18px;counter-reset:s}
+.steps div{counter-increment:s;padding:18px 20px 18px 62px;position:relative;border:1px solid #2c3b36;border-radius:12px}
+.steps div::before{content:counter(s);position:absolute;left:18px;top:16px;width:28px;height:28px;border-radius:50%;background:#9fd3c3;color:var(--ink);font-weight:700;display:grid;place-items:center;font-size:.9rem}
+.steps b{display:block;color:#fff}
+.steps span{color:#b9c4bf;font-size:.92rem}
+
+/* cases */
+.case{display:grid;grid-template-columns:200px 1fr;gap:36px;padding:40px 0;border-top:1px solid var(--line)}
+.case:first-of-type{margin-top:36px}
+.case .meta{font-size:.88rem;color:var(--muted)}
+.case .meta b{display:block;color:var(--ink);font-family:Fraunces,serif;font-size:1.5rem;margin:8px 0 6px}
+.pill{display:inline-block;font-size:.75rem;font-weight:600;padding:4px 11px;border-radius:999px;background:var(--accent-soft);color:var(--accent-dark)}
+.pill.alt{background:#f6e8dd;color:#8a4a22}
+.case h3{font-size:1.45rem;margin-bottom:18px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.cols h4{font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.cols p{font-size:.95rem;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips span{font-size:.8rem;border:1px solid var(--line);background:var(--surface);padding:4px 11px;border-radius:999px;color:var(--muted)}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:10px}
+.about-grid p{color:var(--muted);margin-bottom:16px}
+.timeline{list-style:none;display:grid;gap:20px}
+.timeline li{border-left:2px solid var(--accent);padding-left:18px}
+.timeline b{display:block}
+.timeline span{font-size:.9rem;color:var(--muted)}
+.builds{margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.builds a{text-decoration:none}
+.builds .card{padding:20px;height:100%;transition:border-color .15s}
+.builds a:hover .card{border-color:var(--accent)}
+.builds b{display:block;margin-bottom:4px}
+.builds span{font-size:.88rem;color:var(--muted)}
+
+/* contact */
+.contact{background:var(--accent-soft)}
+.contact-grid{display:grid;grid-template-columns:.9fr 1.3fr;gap:56px}
+form{display:grid;gap:16px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:grid;gap:6px;font-size:.85rem;font-weight:600}
+input,select,textarea{font:inherit;font-weight:400;padding:12px 14px;border:1px solid #cfd8d3;border-radius:10px;background:#fff;color:var(--ink);width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+textarea{min-height:130px;resize:vertical}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:4px}
+.note{font-size:.82rem;color:var(--muted)}
+#status{font-size:.9rem;color:var(--accent-dark);min-height:1.2em}
+
+footer{padding:36px 0;border-top:1px solid var(--line);font-size:.88rem;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+@media(max-width:860px){
+  section{padding:64px 0}
+  .hero-grid,.price-grid,.about-grid,.contact-grid{grid-template-columns:1fr;gap:32px}
+  .grid3,.builds,.cols{grid-template-columns:1fr}
+  .case{grid-template-columns:1fr;gap:16px}
+  .links a:not(.btn){display:none}
+  .row{grid-template-columns:1fr}
+  .price{font-size:3.4rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">Lingyun Zhao</a>
+    <div class="links">
+      <a href="#services">Services</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#cases">Case studies</a>
+      <a href="#about">About</a>
+      <a class="btn sm" href="#contact">Book a consultation</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">AI implementation consulting · Sydney</div>
+      <h1>From AI idea to a system your team <em>actually uses</em>.</h1>
+      <p>I work with business owners and product teams to find where AI will genuinely help, then design and build it. One focused session to get clear, or a hands-on project to get it live.</p>
+      <div class="cta">
+        <a class="btn" href="#contact">Book a consultation</a>
+        <a class="btn ghost" href="#cases">See how I work</a>
+      </div>
+    </div>
+    <aside class="card">
+      <ul class="facts">
+        <li><span class="dot"></span><div><b>PhD, Computer Vision</b><span>Queen Mary University of London</span></div></li>
+        <li><span class="dot"></span><div><b>7 years as a full-stack engineer</b><span>EMBL-EBI, Cambridge</span></div></li>
+        <li><span class="dot"></span><div><b>Founder and product builder</b><span>Shipped my own platforms end to end</span></div></li>
+        <li><span class="dot"></span><div><b>Based in Sydney</b><span>Working with clients in Australia and the UK, online</span></div></li>
+      </ul>
+    </aside>
+  </div>
+</header>
+
+<section id="services">
+  <div class="wrap">
+    <div class="eyebrow">What I do</div>
+    <h2>Three ways to work together</h2>
+    <p class="lead">Most clients start with a single session. If there is a clear next step, we scope a project.</p>
+    <div class="grid3">
+      <div class="card service">
+        <h3>Consultation</h3>
+        <p>A one-hour working session on a specific decision: what to build, which tools or vendors to use, how to architect it, what to cut. You leave with a clear recommendation and a short written summary.</p>
+        <span class="tag">From one hour</span>
+      </div>
+      <div class="card service">
+        <h3>AI opportunity review</h3>
+        <p>I look at your workflows, data and team, and identify two or three places AI will pay off first. Each is ranked by effort, risk and expected value, with a realistic build plan.</p>
+        <span class="tag">Short engagement</span>
+      </div>
+      <div class="card service">
+        <h3>Implementation</h3>
+        <p>I design and build the first working version with you: prototype, integration with your existing systems, and handover so your team can run it. Scoped and quoted per project.</p>
+        <span class="tag">Project-based</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing" id="pricing">
+  <div class="wrap price-grid">
+    <div>
+      <div class="eyebrow">Consultation</div>
+      <div class="price"><span id="rate">$300</span><small>/ hour</small></div>
+      <ul>
+        <li>Preparation time is included in the hourly rate</li>
+        <li>Pre-session questionnaire so we start at the real problem</li>
+        <li>Written summary and next steps after the call</li>
+        <li>Implementation projects are quoted separately</li>
+      </ul>
+      <a class="btn" href="#contact" style="background:#9fd3c3;color:#14201c!important">Request a session</a>
+    </div>
+    <div class="steps">
+      <div><b>Send a short brief</b><span>Tell me what you are trying to solve using the form below.</span></div>
+      <div><b>I prepare</b><span>I review your context and come with options, not questions.</span></div>
+      <div><b>We meet online</b><span>A focused working session over video.</span></div>
+      <div><b>You get a written summary</b><span>Recommendation, risks and what to do first.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="cases">
+  <div class="wrap">
+    <div class="eyebrow">Case studies</div>
+    <h2>How this looks in practice</h2>
+    <p class="lead">One consultation engagement and one ongoing implementation.</p>
+
+    <article class="case">
+      <div class="meta">
+        <span class="pill">Consultation</span>
+        <b>Exemplio</b>
+        Tutoring marketplace connecting students and parents with tutors
+      </div>
+      <div>
+        <h3>A one-hour technical consultation that set the build direction</h3>
+        <div class="cols">
+          <div><h4>Challenge</h4><p>An early-stage two-sided marketplace needed to decide how to structure the platform, which parts to build first, and what to keep out of the first version.</p></div>
+          <div><h4>What I did</h4><p>Ran a prepared one-hour online session covering architecture, the matching flow between the two sides, and a staged build order. Followed with a written recommendation.</p></div>
+          <div><h4>Outcome</h4><p>A clear first-release scope and technical plan. The client is moving to a formal agreement for continued work.</p></div>
+        </div>
+        <div class="chips"><span>Product scoping</span><span>Marketplace architecture</span><span>Roadmap</span></div>
+      </div>
+    </article>
+
+    <article class="case">
+      <div class="meta">
+        <span class="pill alt">Enterprise implementation</span>
+        <b>LoveAtHome</b>
+        Home care provider, Australia
+      </div>
+      <div>
+        <h3>From website and video to fixing the back office with AI</h3>
+        <div class="cols">
+          <div><h4>Challenge</h4><p>A home care provider needed a stronger digital presence, and was carrying heavy manual work in claims and compliance that small providers struggle to keep up with.</p></div>
+          <div><h4>What I did</h4><p>Built the provider's website and videos, then worked with their team to map the claims and back-office workflow and identify where software and AI can remove manual effort.</p></div>
+          <div><h4>Outcome</h4><p>A working relationship that grew from a first deliverable into a larger joint project in the home care sector. Ongoing.</p></div>
+        </div>
+        <div class="chips"><span>Workflow mapping</span><span>Claims reconciliation</span><span>Web and video</span><span>Home care / NDIS</span></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="about" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="eyebrow">About</div>
+    <h2>Engineer by training, builder by habit</h2>
+    <div class="about-grid">
+      <div>
+        <p>I started in research, with a PhD in computer vision, then spent seven years as a full-stack software engineer at EMBL-EBI, building tools used by scientists around the world.</p>
+        <p>Since then I have run my own products and worked with small businesses. I care about the unglamorous part of AI: getting it into a real workflow, connected to real data, and used by real people.</p>
+        <p>I am comfortable in the room with owners and non-technical teams, and equally comfortable in the code.</p>
+      </div>
+      <ul class="timeline">
+        <li><b>Independent consultant</b><span>AI implementation for businesses · Sydney</span></li>
+        <li><b>Founder, product builder</b><span>Own platforms and consumer products, shipped end to end</span></li>
+        <li><b>Full-stack software engineer, 7 years</b><span>EMBL-EBI, Cambridge</span></li>
+        <li><b>PhD, Computer Vision</b><span>Queen Mary University of London</span></li>
+      </ul>
+    </div>
+    <div class="builds">
+      <a href="https://evidmatch.com" target="_blank" rel="noopener"><div class="card"><b>EvidMatch ↗</b><span>Evidence-backed matching platform. Ask in plain language, get answers that point to their proof.</span></div></a>
+      <a href="https://github.com/lingyun1010/builder-project" target="_blank" rel="noopener"><div class="card"><b>Builder Project ↗</b><span>My open-source workflow for building with AI coding tools, MIT licensed.</span></div></a>
+      <a href="https://www.linkedin.com/in/lingyun-zhao-syd/" target="_blank" rel="noopener"><div class="card"><b>LinkedIn ↗</b><span>Background, experience and recent writing.</span></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <div class="eyebrow">Get in touch</div>
+      <h2>Tell me what you are trying to solve</h2>
+      <p class="lead">A few lines is enough. Your message comes straight to me, and I will reply within one business day.</p>
+      <p class="note" style="margin-top:22px">Consultations are $300 per hour including preparation.</p>
+    </div>
+    <form id="f" novalidate>
+      <div class="row">
+        <label>Name<input name="name" required autocomplete="name"></label>
+        <label>Company<input name="company" autocomplete="organization"></label>
+      </div>
+      <div class="row">
+        <label>Email<input name="email" type="email" required autocomplete="email"></label>
+        <label>Phone / WhatsApp (optional)<input name="phone" autocomplete="tel"></label>
+      </div>
+      <label>What do you need?
+        <select name="type">
+          <option>Consultation (1 hour)</option>
+          <option>AI opportunity review</option>
+          <option>Implementation project</option>
+          <option>Not sure yet</option>
+        </select>
+      </label>
+      <label>Your situation
+        <textarea name="msg" required placeholder="What are you trying to achieve, what have you tried, and when do you need to decide?"></textarea>
+      </label>
+      <input type="text" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">
+      <div class="actions">
+        <button type="submit" class="btn" id="send">Send enquiry</button>
+        <a class="btn ghost" id="waLink" href="#" target="_blank" rel="noopener">Or message on WhatsApp</a>
+      </div>
+      <div id="status" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> Lingyun Zhao · Sydney, Australia</span>
+    <span><a href="https://www.linkedin.com/in/lingyun-zhao-syd/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/lingyun1010" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script>
+/* ====== EDIT THESE ====== */
+const CONFIG = {
+  accessKey: "827a6319-0208-4d4e-bd7c-bab3ffd5a615",  // free key from web3forms.com, sent to the inbox you enter there
+  whatsapp: "",                               // optional chat link: country code + number, digits only; empty hides the button
+  rateLabel: "$300"
+};
+/* ======================== */
+
+document.getElementById("rate").textContent = CONFIG.rateLabel;
+document.getElementById("yr").textContent = new Date().getFullYear();
+const wa = document.getElementById("waLink");
+if(CONFIG.whatsapp){ wa.href = "https://wa.me/" + CONFIG.whatsapp; } else { wa.remove(); }
+
+const f = document.getElementById("f");
+const status = document.getElementById("status");
+const btn = document.getElementById("send");
+
+f.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(f));
+  if(d.botcheck) return;
+  if(!d.name.trim() || !/^\S+@\S+\.\S+$/.test(d.email.trim()) || !d.msg.trim()){
+    status.textContent = "Please add your name, a valid email and a short description.";
+    return;
+  }
+  btn.disabled = true; btn.textContent = "Sending...";
+  status.textContent = "";
+  try{
+    const r = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: {"Content-Type":"application/json", "Accept":"application/json"},
+      body: JSON.stringify({
+        access_key: CONFIG.accessKey,
+        subject: "Consultation enquiry from " + d.name.trim(),
+        from_name: "lingyun1010.github.io",
+        name: d.name.trim(),
+        company: d.company.trim(),
+        email: d.email.trim(),
+        phone: d.phone.trim(),
+        interested_in: d.type,
+        message: d.msg.trim()
+      })
+    });
+    const j = await r.json();
+    if(!j.success) throw new Error(j.message || "failed");
+    f.reset();
+    status.textContent = "Thank you. Your message has been sent, and I will reply within one business day.";
+  }catch(err){
+    status.textContent = CONFIG.whatsapp
+      ? "Sorry, that did not send. Please use the WhatsApp link, or try again shortly."
+      : "Sorry, that did not send. Please try again shortly, or message me on LinkedIn.";
+  }finally{
+    btn.disabled = false; btn.textContent = "Send enquiry";
+  }
+});
+</script>
+</body>
 </html>
